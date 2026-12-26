@@ -1,6 +1,6 @@
 local _, ns = ...
 
-local PARENT_CATEGORY_NAME = "GreenBrickSoftware"
+local PARENT_CATEGORY_NAME = "RG's Simple Suite"
 local controls = {}
 
 local function SetCheckboxText(checkbox, text)
@@ -136,7 +136,7 @@ local function GetOrCreateModernParentCategory()
 
 	if not registry.parentCategory then
 		local parentFrame = registry.parentFrame or BuildParentPanel()
-		local parentCategory = Settings.RegisterCanvasLayoutCategory(parentFrame, PARENT_CATEGORY_NAME)
+		local parentCategory = GetRGParentCategory() or Settings.RegisterCanvasLayoutCategory(parentFrame, PARENT_CATEGORY_NAME)
 		Settings.RegisterAddOnCategory(parentCategory)
 		registry.parentFrame = parentFrame
 		registry.parentCategory = parentCategory
