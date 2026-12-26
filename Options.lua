@@ -134,13 +134,14 @@ local function GetOrCreateModernParentCategory()
 	_G.GBAddonSettings = _G.GBAddonSettings or {}
 	local registry = _G.GBAddonSettings
 
-	if not registry.parentCategory then
+	local rgParent = GetRGParentCategory()
+	if not rgParent then
 		local parentFrame = registry.parentFrame or BuildParentPanel()
-		local parentCategory = GetRGParentCategory() or Settings.RegisterCanvasLayoutCategory(parentFrame, PARENT_CATEGORY_NAME)
-		Settings.RegisterAddOnCategory(parentCategory)
+		rgParent = Settings.RegisterCanvasLayoutCategory(parentFrame, PARENT_CATEGORY_NAME)
+		Settings.RegisterAddOnCategory(rgParent)
 		registry.parentFrame = parentFrame
-		registry.parentCategory = parentCategory
 	end
+	registry.parentCategory = rgParent
 
 	return registry.parentCategory
 end
@@ -165,8 +166,7 @@ function ns.InitOptions()
 	if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
 		if Settings.RegisterCanvasLayoutSubcategory then
 			local parentCategory = GetOrCreateModernParentCategory()
-			local subCategory = Settings.RegisterCanvasLayoutSubcategory(parentCategory, panel, panel.name)
-			Settings.RegisterAddOnCategory(subCategory)
+			local subCategory = Settings.RegisterCanvasLayoutSubcategory(parentCategory, panel, "Simple Tooltips")
 			ns.settingsCategory = subCategory
 		else
 			local category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
