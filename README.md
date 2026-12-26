@@ -2,6 +2,11 @@
 
 Keeps your tooltips clean, readable, and right where you want them in **WoW Classic Forever**.
 
+
+## Screenshot
+
+![RG Simple Tooltips](assets/tooltip.png)
+
 ## Features
 
 - Customizable tooltip anchoring and layout.
