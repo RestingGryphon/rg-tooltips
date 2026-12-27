@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 ns.ADDON_NAME = addonName
-ns.TITLE = "GB Tooltip Manager"
+ns.TITLE = "RG's Simple Tooltips"
 
 ns.DEFAULTS = {
 	enabled = true,
