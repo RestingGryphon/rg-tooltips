@@ -1,5 +1,30 @@
 local _, ns = ...
 
+local function GetRGParentCategory()
+	local parentName = "RG's Simple Suite"
+	if _G.RGSimpleSuiteOptionsCategory then
+		return _G.RGSimpleSuiteOptionsCategory
+	end
+	if Settings and Settings.GetCategory then
+		local ok, existing = pcall(Settings.GetCategory, parentName)
+		if ok and existing then
+			_G.RGSimpleSuiteOptionsCategory = existing
+			return existing
+		end
+	end
+	if Settings and Settings.RegisterVerticalLayoutCategory and Settings.RegisterAddOnCategory then
+		local ok, parent = pcall(Settings.RegisterVerticalLayoutCategory, parentName)
+		if ok and parent then
+			Settings.RegisterAddOnCategory(parent)
+			_G.RGSimpleSuiteOptionsCategory = parent
+			return parent
+		end
+	end
+	return nil
+end
+
+
+
 local PARENT_CATEGORY_NAME = "RG's Simple Suite"
 local controls = {}
 
